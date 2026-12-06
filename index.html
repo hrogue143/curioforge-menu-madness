@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#222224">
+  <title>Menu Madness · CurioForge</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="challenges.js"></script>
+  <script defer src="menu-data.js"></script>
+  <script defer src="indesign-menus.js"></script>
+  <script defer src="desktop-menus.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="transfer-art.js"></script>
+  <script defer src="project-canvas.js"></script>
+  <script defer src="project-pack-a.js"></script>
+  <script defer src="project-pack-b.js"></script>
+  <script defer src="project-pack-c.js"></script>
+  <script defer src="project-pack-d.js"></script>
+  <script defer src="indesign-guided.js"></script>
+  <script defer src="indesign-projects-a.js"></script>
+  <script defer src="indesign-projects-b.js"></script>
+  <script defer src="indesign-projects-c.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <!-- Shared CurioForge artwork and controls from Toolbar Relay. -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-bank" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-brand" viewBox="0 0 28 28"><path d="m2.5 8.8 11.5-6 11.5 6-11.5 6z" fill="#a2e0d2" stroke="none"></path><path d="m3 14 11 5.8L25 14M3 19.4 14 25l11-5.6" fill="none" stroke="#91d4c5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25"></path></symbol>
+<symbol id="i-programs" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"></rect></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h.1M3 12h.1M3 19h.1" stroke-width="2.3"></path></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h10m4 0h4"></path><circle cx="11" cy="7" r="2.4"></circle><circle cx="15" cy="17" r="2.4"></circle></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9 9.5c.2-3.1 6.8-3.3 6.1.5-.5 1.9-3.1 1.9-3.1 4M12 17v.1"></path></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.7c3.6-.8 6.6 0 9 2.3 2.4-2.3 5.4-3.1 9-2.3v14.2c-3.6-.8-6.6 0-9 2.1-2.4-2.1-5.4-2.9-9-2.1zM12 7v13"></path></symbol>
+<symbol id="i-pointer" viewBox="0 0 24 24"><path d="m5 3.5 14.3 10-6.8.9-3.4 6z" fill="currentColor" stroke-width=".9"></path></symbol>
+<symbol id="i-light" viewBox="0 0 24 24"><path d="M8.5 16c0-3-3.5-3.3-3.5-7a7 7 0 1 1 14 0c0 3.7-3.5 4-3.5 7zM9 19h6m-5 3h4M10 9l2 2 2-2m-2 2v4"></path></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></symbol>
+<symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.6 7.8M3.3 4.5v6h6"></path></symbol>
+</defs></svg>
+  <header class="workspace-header">
+    <div class="header-inner">
+      <div class="identity">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"></use></svg>
+        <strong>CurioForge</strong><span class="slash" aria-hidden="true">/</span><h1>Menu Madness</h1>
+      </div>
+      <nav class="header-actions" aria-label="Game controls">
+        <button id="change-program" type="button" aria-label="Programs &amp; rounds" title="Programs &amp; rounds" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-programs"></use></svg><span>Programs &amp; rounds</span></button>
+        <button id="open-recap" type="button" aria-haspopup="dialog" aria-label="Session recap" title="Session recap" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>Session recap</span></button>
+        <button id="settings" type="button" aria-haspopup="dialog" aria-label="Settings" title="Settings"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg><span>Settings</span></button>
+        <button id="help" type="button" aria-haspopup="dialog" aria-label="How to play" title="How to play"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-help"></use></svg><span>How to play</span></button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="picker" class="lobby" aria-labelledby="picker-title">
+      <div class="lobby-panel">
+        <div class="lobby-copy">
+          <p class="eyebrow">Adobe desktop · 2025</p>
+          <h2 id="picker-title" tabindex="-1">Choose a program</h2>
+          <p class="lobby-note">Compare the starting artwork with the target, then find the command that gets you there.</p>
+          <div class="round-options" role="group" aria-label="Practice round">
+            <button type="button" id="set-guided" aria-pressed="true">Guided practice <small>8 briefs</small></button>
+            <button type="button" id="set-transfer" aria-pressed="false">New artwork <small>25 projects</small></button>
+          </div>
+          <div class="program-options">
+            <button id="edition-ai" type="button"><span class="app-badge ai" aria-hidden="true">Ai</span><span><strong>Illustrator</strong><small id="choice-ai">8 design briefs</small></span></button>
+            <button id="edition-ps" type="button"><span class="app-badge ps" aria-hidden="true">Ps</span><span><strong>Photoshop</strong><small id="choice-ps">8 design briefs</small></span></button>
+            <button id="edition-id" type="button"><span class="app-badge id" aria-hidden="true">Id</span><span><strong>InDesign</strong><small id="choice-id">8 design briefs</small></span></button>
+          </div>
+          <button id="back-to-game" class="quiet" type="button" hidden>Back to game</button>
+        </div>
+        <figure class="lobby-art">
+          <div class="lobby-mat">
+            <div class="lobby-sample"><span class="sample-tag">Before</span><canvas id="lobby-before" width="720" height="390" role="img" aria-label="Starting artwork"></canvas></div>
+            <div class="lobby-sample"><span class="sample-tag">Target</span><canvas id="lobby-canvas" width="720" height="390" role="img" aria-label="Target artwork"></canvas></div>
+          </div>
+          <figcaption><span class="eyebrow" id="lobby-art-label">Opening brief</span><strong id="lobby-art-title">Clip the landscape into a circle.</strong></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="play" class="workspace" aria-label="Current challenge" hidden>
+      <section class="brief pane" aria-labelledby="task-title">
+        <div class="panel-heading"><span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg>Design brief</span><span class="meta" id="task-count"></span></div>
+        <div class="brief-body">
+          <h2 id="task-title" tabindex="-1"></h2>
+          <p id="task-brief" class="task-copy"></p>
+          <div id="prompt-tools">
+            <div class="answer-instruction"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pointer"></use></svg><p id="answer-instruction">Find the command in the menu bar above the artwork.</p></div>
+            <p id="attempt-note" hidden></p>
+            <button id="reveal" class="secondary" type="button" hidden>Show solution</button>
+            <button id="hint-button" class="quiet" type="button" aria-expanded="false" aria-controls="hint-text"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-light"></use></svg><span id="hint-label">Show a hint</span></button>
+            <p id="hint-text" class="hint-text" hidden></p>
+          </div>
+          <section id="feedback" class="feedback" aria-label="Answer feedback" hidden>
+            <p class="verdict" id="verdict"></p>
+            <div class="solution"><p class="command-path" id="answer-path"></p><p class="explanation" id="explanation"></p></div>
+            <div class="feedback-actions"><button id="next" class="primary" type="button">Next challenge</button><button id="trace" class="secondary" type="button">Practice full path</button></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="studio pane" aria-label="Practice workspace">
+        <div class="window-title">
+          <span id="doc-icon" class="app-badge ai" aria-hidden="true">Ai</span>
+          <strong id="app-version">Illustrator 2025</strong><button class="window-context" id="mode-settings" type="button" aria-haspopup="dialog" title="Change practice mode in Settings">Full command path</button>
+        </div>
+        <div class="menu-bar" id="menu-bar" role="menubar" aria-label="Application menus"></div>
+        <div class="doc-strip">
+          <span class="doc-tab" id="doc-name">Alpine Pass.ai</span>
+          <button type="button" id="open-projects" aria-haspopup="dialog" title="Choose a project" hidden><svg class="ic" aria-hidden="true"><use href="#i-list"></use></svg>Projects</button>
+        </div>
+        <div class="artwork">
+          <div class="pasteboard comparing" id="pasteboard">
+            <div class="ruler-x" aria-hidden="true"></div><div class="ruler-y" aria-hidden="true"></div>
+            <figure class="art-sample"><figcaption class="sample-tag" id="sample-label">Before</figcaption><canvas id="art" width="1440" height="780" role="img" aria-label="Alpine Pass artwork"></canvas><p id="before-caption" class="sample-caption"></p></figure>
+            <figure id="second-sample" class="art-sample"><figcaption class="sample-tag">Target</figcaption><canvas id="art-second" width="1440" height="780" role="img" aria-label="Target artwork"></canvas><p id="target-caption" class="sample-caption"></p></figure>
+          </div>
+          <div class="art-controls">
+            <span class="art-label">Artwork view</span>
+            <div class="view-switch" role="group" aria-label="Artwork view">
+              <button id="view-before" type="button" aria-pressed="false">Before</button>
+              <button id="view-target" type="button" aria-pressed="false">Target</button>
+              <button id="view-compare" type="button" aria-pressed="true">Compare</button>
+            </div>
+          </div>
+          <p id="art-caption" class="art-caption" hidden></p>
+        </div>
+      </section>
+
+      <section class="round-strip pane" aria-labelledby="progress-title">
+        <div class="panel-heading"><span id="progress-title">Round progress</span><span class="meta" id="progress-count"></span></div>
+        <div class="progress-body">
+          <div id="progress-marks" class="progress-marks" aria-hidden="true"></div>
+          <p class="progress-stat"><span>First-try points</span><strong id="live-points">0 / 8</strong></p>
+        </div>
+      </section>
+    </section>
+
+    <section id="summary" class="results pane" aria-label="Round results" hidden>
+      <div class="result-intro"><div><p class="eyebrow" id="result-edition"></p><h2 id="result-heading" tabindex="-1">Round complete</h2><p id="result-copy"></p></div><div class="score-tile"><strong id="score"></strong><span>first try</span></div></div>
+      <div class="result-actions"><button id="retry" class="primary" type="button">Practice missed menus</button><button id="browse-projects" class="secondary" type="button" aria-haspopup="dialog" hidden>Revisit a project</button><button id="other-set" class="secondary" type="button"></button><span id="other-editions"></span><button id="summary-restart" class="secondary" type="button">Restart round</button></div>
+      <details id="recap" class="recap"><summary>Review all menu paths</summary><ol id="answer-list" class="answer-list"></ol></details>
+    </section>
+    <div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    <noscript>This game needs JavaScript enabled in your browser.</noscript>
+  </main>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-head"><h2 id="settings-title">Settings</h2><button class="icon-only" type="button" data-close="settings-dialog" aria-label="Close settings"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div>
+    <div class="dialog-body">
+      <div class="pref-row" id="sound-row"><label for="sound">Sound effects</label><input id="sound" type="checkbox" role="switch"></div>
+      <div class="pref-row"><label for="auto-trace">Practice the full command path<small>Open drop-down menus and follow their flyouts to a command. Turn this off to practice choosing just the top-level menu.</small></label><input id="auto-trace" type="checkbox" role="switch"></div>
+      <div class="settings-restart" id="settings-restart" hidden><button id="restart" class="secondary" type="button" aria-haspopup="dialog"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-restart"></use></svg>Restart round</button></div>
+      <button class="primary" type="button" data-close="settings-dialog">Done</button>
+    </div>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-head"><h2 id="help-title">How to play</h2><button class="icon-only" type="button" data-close="help-dialog" aria-label="Close help"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div>
+    <div class="dialog-body">
+      <ol class="guide-list">
+        <li><strong>Read the brief.</strong> Each brief opens in Compare. Choose Before or Target for a larger view. Guided practice covers Alpine Pass. In New artwork, use Projects above the canvas to open any of the 25 assignments.</li>
+        <li><strong>Open the application menus.</strong> Click a menu, then hover over or tap a row with an arrow to open its submenu. Your first command selection counts toward your score. When a command opens a panel or dialog, the feedback explains what to choose there.</li>
+        <li><strong>Use the keyboard.</strong> Tab to the menu bar. Left and Right move across it. Down opens a menu, Up and Down move through its commands, Right opens a submenu, and Enter chooses. Left or Escape takes you back.</li>
+      </ol>
+      <p>Each brief is worth one first-try point. Switch programs or rounds to pause this one. Session recap shows answered briefs, and you can revisit missed commands after the round. Settings also offers top-level menu practice.</p>
+      <button id="close-help" type="button" class="primary" data-close="help-dialog">Back</button>
+    </div>
+  </dialog>
+  <dialog id="projects-dialog" aria-labelledby="projects-title" aria-describedby="projects-status">
+    <div class="dialog-head"><h2 id="projects-title">Projects</h2><button class="icon-only" type="button" data-close="projects-dialog" aria-label="Close project list"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <p id="projects-status" class="projects-status"></p>
+    <ol id="project-list" aria-label="Choose a project"></ol>
+  </dialog>
+  <dialog id="session-dialog" aria-labelledby="session-title">
+    <div class="dialog-head"><h2 id="session-title">Session recap</h2><button class="icon-only" type="button" data-close="session-dialog" aria-label="Close session recap"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div>
+    <div class="dialog-body"><p id="session-status"></p><ol id="session-list" class="answer-list"></ol><button class="primary" type="button" data-close="session-dialog">Back to game</button></div>
+  </dialog>
+  <div id="flyout-portal"></div>
+  <dialog id="restart-dialog" aria-labelledby="restart-title" aria-describedby="restart-description">
+    <div class="dialog-head"><h2 id="restart-title">Restart this round?</h2></div>
+    <div class="dialog-body"><p id="restart-description"></p><div class="dialog-actions"><button id="cancel-restart" class="secondary" type="button" autofocus>Keep playing</button><button id="confirm-restart" class="primary" type="button">Restart round</button></div></div>
+  </dialog>
+</body>
+</html>
